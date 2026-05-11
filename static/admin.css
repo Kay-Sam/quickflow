@@ -1,0 +1,343 @@
+/* =====================
+   BASE
+===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #0B1220;
+  color: white;
+}
+
+/* =====================
+   TOP BAR
+===================== */
+.topbar {
+  height: 60px;
+  background: rgba(255,255,255,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-weight: bold;
+  color: orange;
+}
+
+/* hamburger ALWAYS right */
+.menu-btn {
+  margin-left: auto;
+  background: orange;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =====================
+   LAYOUT
+===================== */
+.app {
+  display: flex;
+}
+
+/* =====================
+   SIDEBAR (DESKTOP)
+===================== */
+.sidebar {
+  width: 240px;
+  background: rgba(255,255,255,0.03);
+  height: 100vh;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  padding: 16px;
+  transition: 0.3s;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px;
+  color: #aaa;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(255,165,0,0.15);
+  color: orange;
+}
+
+/* =====================
+   MAIN CONTENT
+===================== */
+.main {
+  margin-left: 240px;
+  padding: 80px 20px 20px;
+  width: 100%;
+}
+
+/* =====================
+   CARDS
+===================== */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* =====================
+   GRID
+===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions a {
+  text-decoration: none;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  outline: none;
+}
+
+select option {
+  background: #0B1220;
+  color: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* =====================
+   INPUTS
+===================== */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+/* =====================
+   BUTTON
+===================== */
+.btn {
+  background: linear-gradient(90deg, orange, gold);
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: black;
+  display: inline-block;
+}
+
+/* FULL WIDTH ONLY FOR FORMS */
+.btn-block {
+  width: 100%;
+}
+/* =====================
+   CHECKBOX
+===================== */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: orange;
+}
+/* =====================
+   MOBILE OVERLAY MENU
+===================== */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 60px);
+  background: rgba(4, 18, 33, 0.986);
+  z-index: 900;
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 768px) {
+
+  .sidebar {
+    transform: translateX(-100%);
+    z-index: 1001;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  .overlay.active {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 80px 12px;
+  }
+
+  .grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.btn-danger {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid orange;
+  color: orange;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.product-card {
+    position: relative;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-content {
+  padding: 12px;
+}
+
+.product-category {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  background: rgba(255, 165, 0, 0.15);
+  color: orange;
+  margin-bottom: 6px;
+}
+.stock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 20px;
+  color: white;
+}
+
+.in-stock {
+  background: green;
+}
+
+.out-stock {
+  background: red;
+}
+.form-group {
+  margin-top: 10px;
+}
+a {
+  text-decoration: none;
+}
+.description {
+  font-size: 13px;
+  color: #999;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #777;
+}

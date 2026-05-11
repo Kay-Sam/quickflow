@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+env/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Database files
+*.db
+data.db
+
+# Flask migration files
+migrations/
+
+# OS files
+.DS_Store
+Thumbs.db

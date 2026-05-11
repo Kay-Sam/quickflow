@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+      <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<head>
+  <title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+<div class="topbar">
+   <a class="brand" href="/admin/dashboard">Quickflow Admin</a>
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+</div>
+
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+  <div class="sidebar">
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/products">Products</a>
+    <a href="/admin/product-form">Add Product</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+  <!-- MAIN -->
+  <div class="main">
+
+    <h1>Dashboard</h1>
+
+<div class="grid">
+  <div class="card" onclick="goToProducts('all')">  
+    Total Products: <span id="total"></span>
+  </div>
+
+  <div class="card" onclick="goToProducts('featured')">
+    Featured: <span id="featured"></span>
+  </div>
+</div>
+
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

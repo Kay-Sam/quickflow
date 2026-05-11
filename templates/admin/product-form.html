@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Add Product</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+  </head>
+
+  <body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <a class="brand" href="/admin/dashboard">Quickflow Admin</a>
+
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="/admin/dashboard">Dashboard</a>
+
+        <a href="/admin/products">Products</a>
+
+        <a href="/admin/product-form" class="active"> Add Product </a>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="page-header">
+          <div>
+<h1 id="pageTitle">Add Product</h1>
+<p id="pageDesc">Create new product listing</p>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <!-- NAME -->
+          <div class="form-group">
+            <label>Product Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Perkins 60KVA Generator"
+            />
+          </div>
+          
+
+          <!-- PRICE -->
+          <div class="form-group">
+            <label>Price</label>
+            <input type="number" id="price" placeholder="15000000" />
+          </div>
+
+          <!-- CATEGORY -->
+          <div class="form-group">
+            <label>Category</label>
+
+            <select id="category">
+              <option value="">Select Category</option>
+
+              <option value="brand-new-generators">Brand New Generators</option>
+
+              <option value="fairly-used-generators">
+                Fairly Used Generators
+              </option>
+
+              <option value="gas-generators">Gas Generators</option>
+
+              <option value="spare-parts">Spare Parts</option>
+
+              <option value="others">Others</option>
+            </select>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+            <label>Description</label>
+
+            <textarea
+              id="description"
+              placeholder="Write product description..."
+            ></textarea>
+          </div>
+
+          <!-- IMAGE -->
+<!-- IMAGE -->
+<div class="form-group">
+  <label>Product Image</label>
+
+  <!-- preview -->
+  <img 
+    id="preview" 
+    style="width:120px;height:120px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:none;margin-top:10px;"
+  />
+
+  <!-- upload button (same for both add & edit) -->
+  <button type="button" onclick="document.getElementById('image').click()">
+    Choose Image
+  </button>
+
+  <input type="file" id="image" accept="image/*" style="display:none;" />
+</div>
+          <!-- STOCK -->
+          <div class="form-group">
+            <label>Stock Status</label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="in_stock" checked />
+            <span>In Stock</span>
+          </label>
+          </div>
+
+          <!-- FEATURED -->
+          <label class="checkbox-row">
+            <input type="checkbox" id="featured" />
+
+            <span> Featured Product </span>
+          </label>
+
+
+<br>
+          <!-- BUTTON -->
+<button class="btn" id="submitBtn" onclick="handleSubmit()">
+  Save Product
+</button>
+        </div>
+      </main>
+    </div>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products - Quickflow Admin</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+   <a class="brand" href="/admin/dashboard">Quickflow Admin</a>
+
+  <button class="menu-btn" onclick="toggleSidebar()">
+    ☰
+  </button>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <nav>
+      <a href="/admin/dashboard">Dashboard</a>
+
+      <a href="/admin/products" class="active">
+        Products
+      </a>
+
+      <a href="/admin/product-form">
+        Add Product
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="page-header">
+
+      <div>
+        <h1>Products</h1>
+        <p>Manage all generator products</p>
+      </div>
+
+      <a href="/admin/product-form" class="btn" style="margin-top: -40px;">
+        Add Product
+      </a>
+
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input
+        type="text"
+        id="search"
+        placeholder="Search products..."
+      >
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="productList" class="product-grid"></div>
+
+  </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+
+</body>
+</html>
