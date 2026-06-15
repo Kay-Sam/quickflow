@@ -341,3 +341,8 @@ a {
   cursor: pointer;
   color: #777;
 }
+@media(max-width:480px){
+  .modal-content{
+    padding:1.2rem;
+  }
+}

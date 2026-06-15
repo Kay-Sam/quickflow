@@ -62,7 +62,7 @@ def admin_dashboard():
 @app.route("/admin/products")
 def admin_products():
     return render_template("admin/products.html")
-
+  
 
 @app.route("/admin/product-form")
 def product_form():
